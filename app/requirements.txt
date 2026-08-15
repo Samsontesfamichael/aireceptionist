@@ -1,0 +1,7 @@
+google-genai
+azure-cognitiveservices-speech
+faster-whisper
+numpy
+python-dotenv
+psycopg2-binary
+pjsua2

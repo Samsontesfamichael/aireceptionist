@@ -1,0 +1,4 @@
+
+Make the backup script executable
+
+sudo chmod +x /opt/aireceptionist/backup/db_backup.sh

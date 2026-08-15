@@ -1,0 +1,4 @@
+Map this script to run automatically every night at midnight using the system tab scheduler
+
+
+(crontab -l 2>/dev/null; echo "0 0 * * * /opt/aireceptionist/backup/db_backup.sh") | crontab -

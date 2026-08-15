@@ -1,0 +1,41 @@
+version: "3.8"
+
+services:
+  ai-sip-handler:
+    build:
+      context: ./app
+      dockerfile: Dockerfile
+    container_name: ai_sip_handler_prod
+    restart: always
+    network_mode: "host" # Grants the application access to handle dynamic host RTP allocations
+    environment:
+      - GEMINI_API_KEY=${GEMINI_API_KEY}
+      - AZURE_SPEECH_KEY=${AZURE_SPEECH_KEY}
+      - AZURE_SPEECH_REGION=${AZURE_SPEECH_REGION}
+      - DEPLOYMENT_MODE=${DEPLOYMENT_MODE}
+      - YEASTAR_PBX_IP=${YEASTAR_PBX_IP}
+      - YEASTAR_EXT_NUM=${YEASTAR_EXT_NUM}
+      - YEASTAR_PASSWORD=${YEASTAR_PASSWORD}
+      - DB_HOST=127.0.0.1
+      - DB_PORT=5432
+      - DB_NAME=${DB_NAME}
+      - DB_USER=${DB_USER}
+      - DB_PASSWORD=${DB_PASSWORD}
+    volumes:
+      - /opt/aireceptionist/logs:/opt/aireceptionist/logs
+      - /opt/aireceptionist/whisper_model_cache:/root/.cache/faster-whisper
+    depends_on:
+      - ai-postgres-db
+
+  ai-postgres-db:
+    image: postgres:15-alpine
+    container_name: ai_telephony_db
+    restart: always
+    ports:
+      - "127.0.0.1:5432:5432"
+    environment:
+      - POSTGRES_DB=${DB_NAME}
+      - POSTGRES_USER=${DB_USER}
+      - POSTGRES_PASSWORD=${DB_PASSWORD}
+    volumes:
+      - /opt/aireceptionist/postgres_data:/var/lib/postgresql/data
