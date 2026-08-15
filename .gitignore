@@ -9,7 +9,6 @@ __pycache__/
 htmlcov/
 .vscode/
 .idea/
-
 *.swp
 *.swo
 *~
