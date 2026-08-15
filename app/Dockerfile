@@ -28,7 +28,8 @@ RUN wget -q https://github.com/pjsip/pjproject/archive/refs/tags/2.12.tar.gz -O 
     && cd pjsip-apps/src/swig/python \
     && make \
     && mkdir -p /root/.local/lib/python3.10/site-packages \
-    && cp pjsua2.py _pjsua2.so /root/.local/lib/python3.10/site-packages/
+    && find . -name "_pjsua2*.so" -exec cp {} /root/.local/lib/python3.10/site-packages/_pjsua2.so \; \
+    && cp pjsua2.py /root/.local/lib/python3.10/site-packages/
 
 RUN pip install --no-cache-dir --upgrade pip
 
