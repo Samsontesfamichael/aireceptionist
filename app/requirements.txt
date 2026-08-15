@@ -4,4 +4,3 @@ faster-whisper
 numpy
 python-dotenv
 psycopg2-binary
-pjsua2

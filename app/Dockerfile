@@ -11,6 +11,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     libcurl4-openssl-dev \
     git \
     wget \
+    swig \
     && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /build
@@ -25,7 +26,9 @@ RUN wget -q https://github.com/pjsip/pjproject/archive/refs/tags/2.12.tar.gz -O 
     && make install \
     && ldconfig \
     && cd pjsip-apps/src/swig/python \
-    && make
+    && make \
+    && mkdir -p /root/.local/lib/python3.10/site-packages \
+    && cp pjsua2.py _pjsua2.so /root/.local/lib/python3.10/site-packages/
 
 RUN pip install --no-cache-dir --upgrade pip
 
@@ -48,5 +51,6 @@ COPY . /app
 
 ENV PATH=/root/.local/bin:$PATH
 ENV PYTHONUNBUFFERED=1
+ENV LD_LIBRARY_PATH=/usr/local/lib:$LD_LIBRARY_PATH
 
 CMD ["python", "ai_handler.py"]
