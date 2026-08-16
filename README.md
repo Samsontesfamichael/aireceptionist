@@ -254,7 +254,7 @@ docker compose up -d
 docker stats
 
 # Restart specific service
-docker compose restart ai-sip-handler
+docker compose up -d --no-deps --force-recreate ai-sip-handler
 ```
 
 ---
